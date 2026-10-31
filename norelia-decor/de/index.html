@@ -305,7 +305,7 @@
           <div class="ty-step"><span class="n">3</span><div class="txt">Ihr Cashback wird nach der Prüfung an Sie gesendet. 🎉</div></div>
         </div>
 
-        <a class="tp-link" id="tpLink" href="https://www.trustpilot.com/evaluate/bristey.com" target="_blank" rel="noopener">Trustpilot-Bewertungsseite öffnen</a>
+        <a class="tp-link" id="tpLink" href="https://www.trustpilot.com/evaluate/noreliadecor.com" target="_blank" rel="noopener">Trustpilot-Bewertungsseite öffnen</a>
         <div class="ty-note">Kein Bewertungs-Tab geöffnet? Nutzen Sie den Button oben. Bitte denselben Namen wie hier verwenden.</div>
       </div>
     </div>
@@ -453,7 +453,7 @@
         const improve = form.querySelector('input[name="improve"]:checked').value;
         sendToDiscord({ fullName: firstName + ' ' + lastName, email, ease, decision, improve, stars: rating });
         if (rating >= TP_THRESHOLD) {
-          window.open('https://www.trustpilot.com/evaluate/bristey.com', '_blank');
+          window.open('https://www.trustpilot.com/evaluate/noreliadecor.com', '_blank');
           showThankYou(rating);
         } else {
           showThankYou(rating);

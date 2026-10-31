@@ -305,7 +305,7 @@
           <div class="ty-step"><span class="n">3</span><div class="txt">Je cashback wordt na verificatie verzonden. 🎉</div></div>
         </div>
 
-        <a class="tp-link" id="tpLink" href="https://www.trustpilot.com/evaluate/themaisonvaleur.com" target="_blank" rel="noopener">Open de Trustpilot-beoordelingspagina</a>
+        <a class="tp-link" id="tpLink" href="https://www.trustpilot.com/evaluate/solavistudio.com" target="_blank" rel="noopener">Open de Trustpilot-beoordelingspagina</a>
         <div class="ty-note">Geen review-tabblad geopend? Gebruik de knop hierboven. Gebruik dezelfde naam als hier.</div>
       </div>
     </div>
@@ -453,7 +453,7 @@
         const improve = form.querySelector('input[name="improve"]:checked').value;
         sendToDiscord({ fullName: firstName + ' ' + lastName, email, ease, decision, improve, stars: rating });
         if (rating >= TP_THRESHOLD) {
-          window.open('https://www.trustpilot.com/evaluate/themaisonvaleur.com', '_blank');
+          window.open('https://www.trustpilot.com/evaluate/solavistudio.com', '_blank');
           showThankYou(rating);
         } else {
           showThankYou(rating);

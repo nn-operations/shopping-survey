@@ -170,6 +170,12 @@
     .tp-link:hover{ opacity:.92; transform:translateY(-1px); }
     .ty-note{ font-size:12.5px; color:var(--muted); margin-top:20px; }
 
+    /* Ordered product (from the email link ?item=...): full name, at most 2 lines */
+    .order-card{ display:none; align-items:center; gap:14px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:16px; }
+    .order-card .ic{ font-size:24px; flex:0 0 auto; }
+    .order-card .k{ font-size:11.5px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); }
+    .order-card .item{ font-size:15.5px; font-weight:600; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word; }
+
     @media (max-width:520px){
       .wrap{ padding:20px 13px 92px; }
       .hero{ padding:26px 20px; }
@@ -198,6 +204,11 @@
         <p>Wypełnij tę 1-minutową ankietę i zostaw nam opinię, aby zakwalifikować się do zwrotu cashback.</p>
       </div>
 
+      <div class="order-card" id="orderCard">
+        <span class="ic">📦</span>
+        <div><div class="k">Twoje zamówienie</div><div class="item" id="orderItem"></div></div>
+      </div>
+
       <div class="steps">
         <div class="step"><span class="n">1</span><div class="t">Odpowiedz na 5 krótkich pytań</div></div>
         <div class="step"><span class="n">2</span><div class="t">Zostaw opinię, aby się zakwalifikować</div></div>
@@ -207,7 +218,7 @@
       <div class="card">
         <div class="card-head">
           <div class="k">Krótka ankieta</div>
-          <div class="h">Opowiedz nam o swoim doświadczeniu</div>
+          <div class="h">Opowiedz nam o swoim zamówieniu</div>
         </div>
 
         <form id="surveyForm">
@@ -235,13 +246,12 @@
           <div class="divider"></div>
 
           <div class="question">
-            <label class="question-label"><span class="q-num">P2.</span> Co najbardziej podobało Ci się podczas zakupów?</label>
+            <label class="question-label"><span class="q-num">P2.</span> Dla kogo jest Twoje zamówienie?</label>
             <div class="radio-group">
-              <label class="radio-label"><input type="radio" name="ease" value="Finding products I liked" required> Znalezienie produktów, które mi się podobają</label>
-              <label class="radio-label"><input type="radio" name="ease" value="Clear photos and product details"> Wyraźne zdjęcia i szczegółowe informacje o produktach</label>
-              <label class="radio-label"><input type="radio" name="ease" value="Good prices and offers"> Dobre ceny i promocje</label>
-              <label class="radio-label"><input type="radio" name="ease" value="Simple website navigation"> Łatwa nawigacja po stronie</label>
-              <label class="radio-label"><input type="radio" name="ease" value="A smooth checkout experience"> Sprawny proces składania zamówienia</label>
+              <label class="radio-label"><input type="radio" name="ease" value="For myself" required> Dla siebie</label>
+              <label class="radio-label"><input type="radio" name="ease" value="As a gift"> Na prezent</label>
+              <label class="radio-label"><input type="radio" name="ease" value="For my home"> Do mojego domu</label>
+              <label class="radio-label"><input type="radio" name="ease" value="For someone special"> Dla kogoś wyjątkowego</label>
             </div>
             <div class="error-message" id="easeError">Proszę wybrać odpowiedź</div>
           </div>
@@ -249,14 +259,13 @@
           <div class="divider"></div>
 
           <div class="question">
-            <label class="question-label"><span class="q-num">P3.</span> Co skłoniło Cię do zakupu u nas?</label>
+            <label class="question-label"><span class="q-num">P3.</span> Co przekonało Cię do zamówienia?</label>
             <div class="radio-group">
-              <label class="radio-label"><input type="radio" name="decision" value="Cena" required> Cena</label>
-              <label class="radio-label"><input type="radio" name="decision" value="Jakość produktu"> Jakość produktu</label>
-              <label class="radio-label"><input type="radio" name="decision" value="Design"> Design</label>
-              <label class="radio-label"><input type="radio" name="decision" value="Opinie"> Opinie</label>
-              <label class="radio-label"><input type="radio" name="decision" value="Media społecznościowe"> Media społecznościowe</label>
-              <label class="radio-label"><input type="radio" name="decision" value="Inne"> Inne</label>
+              <label class="radio-label"><input type="radio" name="decision" value="The design" required> Design</label>
+              <label class="radio-label"><input type="radio" name="decision" value="The quality"> Jakość</label>
+              <label class="radio-label"><input type="radio" name="decision" value="Good value for money"> Dobry stosunek jakości do ceny</label>
+              <label class="radio-label"><input type="radio" name="decision" value="Reviews from other customers"> Opinie innych klientów</label>
+              <label class="radio-label"><input type="radio" name="decision" value="Exactly what I was looking for"> Dokładnie tego szukałem/szukałam</label>
             </div>
             <div class="error-message" id="decisionError">Proszę wybrać odpowiedź</div>
           </div>
@@ -264,13 +273,12 @@
           <div class="divider"></div>
 
           <div class="question">
-            <label class="question-label"><span class="q-num">P4.</span> Co moglibyśmy poprawić?</label>
+            <label class="question-label"><span class="q-num">P4.</span> Na co cieszysz się najbardziej?</label>
             <div class="radio-group">
-              <label class="radio-label"><input type="radio" name="improve" value="Wygląd strony" required> Wygląd strony</label>
-              <label class="radio-label"><input type="radio" name="improve" value="Informacje o produktach"> Informacje o produktach</label>
-              <label class="radio-label"><input type="radio" name="improve" value="Proces zakupu"> Proces zakupu</label>
-              <label class="radio-label"><input type="radio" name="improve" value="Komunikacja / e-maile"> Komunikacja / e-maile</label>
-              <label class="radio-label"><input type="radio" name="improve" value="Nic — wszystko było świetne"> Nic — wszystko było świetne</label>
+              <label class="radio-label"><input type="radio" name="improve" value="Using it every day" required> Na codzienne używanie</label>
+              <label class="radio-label"><input type="radio" name="improve" value="Seeing it in my home"> Na to, jak będzie wyglądać w moim domu</label>
+              <label class="radio-label"><input type="radio" name="improve" value="Giving it as a gift"> Na wręczenie prezentu</label>
+              <label class="radio-label"><input type="radio" name="improve" value="Trying something new"> Na wypróbowanie czegoś nowego</label>
             </div>
             <div class="error-message" id="improveError">Proszę wybrać odpowiedź</div>
           </div>
@@ -278,7 +286,7 @@
           <div class="divider"></div>
 
           <div class="question">
-            <label class="question-label"><span class="q-num">P5.</span> Ile gwiazdek dajesz za to doświadczenie?</label>
+            <label class="question-label"><span class="q-num">P5.</span> Jak oceniasz swoje zamówienie do tej pory?</label>
             <div class="stars-group" id="starsGroup">
               <button type="button" class="star-btn" data-stars="5" aria-label="5 gwiazdek">⭐⭐⭐⭐⭐</button>
               <button type="button" class="star-btn" data-stars="4" aria-label="4 gwiazdki">⭐⭐⭐⭐</button>
@@ -337,6 +345,15 @@
         .then(function (r) { return r.json(); })
         .then(function (d) { if (d && (d.tpThreshold === 3 || d.tpThreshold === 4)) TP_THRESHOLD = d.tpThreshold; })
         .catch(function () {});
+
+      // Ordered product from the email link (?item=...). Shown as it is; long names are cut after 2 lines.
+      try {
+        const item = (new URLSearchParams(location.search).get('item') || '').trim();
+        if (item && !/^shipping protection$/i.test(item)) {
+          document.getElementById('orderItem').textContent = item;
+          document.getElementById('orderCard').style.display = 'flex';
+        }
+      } catch (e) {}
 
       const nameRegex = /^[\p{L}\s\-]{2,}$/u;
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

@@ -334,14 +334,14 @@
       const starsInput = document.getElementById('starsInput');
       const progressFill = document.getElementById('progressFill');
       const progressLabel = document.getElementById('progressLabel');
-      const webhookUrl = 'https://dashboard.nnholdings.co/store/api/survey/submit/yhbakm1w';
+      const webhookUrl = 'https://nn-operations.com/store/api/survey/submit/yhbakm1w';
 
       // Trustpilot star threshold — read live from the dashboard so it can be
       // toggled (4★+ vs 3★+) in Store Settings without editing this page.
       // Defaults to 4, and stays 4 if the dashboard is ever unreachable, so the
       // survey never breaks.
       let TP_THRESHOLD = 4;
-      fetch('https://dashboard.nnholdings.co/store/api/survey/config/yhbakm1w')
+      fetch('https://nn-operations.com/store/api/survey/config/yhbakm1w')
         .then(function (r) { return r.json(); })
         .then(function (d) { if (d && (d.tpThreshold === 3 || d.tpThreshold === 4)) TP_THRESHOLD = d.tpThreshold; })
         .catch(function () {});
